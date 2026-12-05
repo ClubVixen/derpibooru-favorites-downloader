@@ -12,4 +12,3 @@ A Tampermonkey userscript for Chrome that automatically saves the original image
 
 ![Gyazo recording of the downloader on Derpibooru](media/gyazo-demo.gif)
 
-[Open the original Gyazo video (MP4)](media/gyazo-demo.mp4)
