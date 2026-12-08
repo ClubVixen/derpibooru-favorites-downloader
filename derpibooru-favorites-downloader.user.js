@@ -1,10 +1,13 @@
 // ==UserScript==
 // @name         Derpibooru Favorite Auto-Download + Thumbnail Download
 // @namespace    local.derpibooru.fave-download
-// @version      1.2.0
+// @version      1.2.1
 // @description  Direct full-resolution image/video downloads on favorite or thumbnail click; single-transfer mode with progress diagnostics.
 // @match        https://derpibooru.org/*
 // @match        https://trixiebooru.org/*
+// @match        https://tantabus.ai/*
+// @match        https://www.tantabus.ai/*
+// @match        https://www.tantabuscdn.net/*
 // @run-at       document-idle
 // @grant        GM_download
 // @connect      derpicdn.net
@@ -13,6 +16,10 @@
 // @connect      *.derpibooru.org
 // @connect      trixiebooru.org
 // @connect      *.trixiebooru.org
+// @connect      tantabus.ai
+// @connect      *.tantabus.ai
+// @connect      tantabuscdn.net
+// @connect      *.tantabuscdn.net
 // ==/UserScript==
 
 (() => {
@@ -83,7 +90,7 @@
         }
 
         const parsed = new URL(url, location.origin);
-        const allowed = ['derpicdn.net', 'derpibooru.org', 'trixiebooru.org'];
+        const allowed = ['derpicdn.net', 'derpibooru.org', 'trixiebooru.org', 'tantabus.ai', 'tantabuscdn.net'];
         if (parsed.protocol !== 'https:' || !allowed.some(host =>
           parsed.hostname === host || parsed.hostname.endsWith('.' + host))) {
           throw new Error(`Unexpected media host: ${parsed.hostname}`);
